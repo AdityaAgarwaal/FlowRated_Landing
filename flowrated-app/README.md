@@ -1,31 +1,26 @@
 # Flowrated.ai - Voice AI Agent Landing Page
 
-Flowrated is a modern, high-performance landing page for a Voice AI service. It demonstrates the capabilities of AI agents powered by Vapi, OpenAI, and n8n, featuring a real-time lead capture form and an interactive AI Script Lab.
+Flowrated is a modern, high-performance landing page for a Voice AI service. It demonstrates the capabilities of AI agents powered by Vapi, featuring a real-time instant call demo and a sleek, transparent UI.
 
 ## 🚀 Features
 
 ### 1. **Instant Call Demo**
--   **Lead Capture**: Users can enter their name and phone number to request an immediate call.
--   **Real-time Integration**: Data is stored in **Firebase Firestore** and simultaneously triggers an **n8n webhook** to initiate a Vapi voice call.
--   **Secure**: Uses Firebase Authentication (Anonymous) to secure database writes.
+-   **International Support**: Users can select their country code and enter their phone number.
+-   **Direct Integration**: Directly initiates calls via the **Vapi API** using a secure serverless backend, removing the dependency on third-party automation tools like n8n.
+-   **Real-time Feedback**: Instant visual confirmation when the call is queued.
 
-### 2. **AI Script Lab**
--   **Script Generation**: Users can generate high-converting sales scripts tailored to their business niche using **Google Gemini API**.
--   **Text-to-Speech Preview**: Instantly listen to the generated script using **Gemini's Text-to-Speech** capabilities with a natural-sounding voice.
--   **Interactive UI**: A sleek, glassmorphic interface for designing and previewing agent behaviors.
-
-### 3. **Modern UI/UX**
--   **Responsive Design**: Fully responsive layout built with **Tailwind CSS v4**.
--   **Visual Effects**: Glassmorphism, smooth gradients, and micro-animations using CSS transitions.
--   **Performance**: Optimized for speed with Vite and lightweight icons from Lucide React.
+### 2. **Modern & Transparent UI**
+-   **Splash Screen Aesthetic**: A visually striking "splash screen" hero section with complex gradient layers and texture overlays.
+-   **Glassmorphism**: Extensive use of glassmorphism (transparency + blur) for cards, navbars, and form elements.
+-   **Animations**: "Shine" text effects, pulse animations, and smooth transitions.
+-   **Responsive**: Fully optimized for mobile and desktop screens.
 
 ## 🛠️ Tech Stack
 
 -   **Frontend Framework**: [React](https://react.dev/) (via Vite)
 -   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
--   **Backend / Database**: [Firebase](https://firebase.google.com/) (Firestore, Auth)
--   **AI Services**: [Google Gemini API](https://ai.google.dev/) (Text Generation & TTS)
--   **Automation**: [n8n](https://n8n.io/) (Webhook handling for Vapi calls)
+-   **Voice AI**: [Vapi](https://vapi.ai/) (Direct API Integration)
+-   **Backend**: Node.js Serverless Function (`api/call.js`)
 -   **Icons**: [Lucide React](https://lucide.dev/)
 
 ## 📦 Installation
@@ -42,19 +37,21 @@ Flowrated is a modern, high-performance landing page for a Voice AI service. It 
     ```
 
 3.  **Configure Environment Variables**:
-    Copy `.env.example` to `.env` and fill in your keys:
+    Create a `.env` file and add your Vapi Private Key:
     ```env
-    VITE_FIREBASE_API_KEY=...
-    VITE_GEMINI_API_KEY=...
-    VITE_N8N_WEBHOOK_URL=...
+    VAPI_PRIVATE_KEY=your_vapi_private_key
     ```
 
 4.  **Run Development Server**:
     ```bash
     npm run dev
     ```
+    *Note: Local development uses a custom Vite middleware to proxy API calls, simulating the production serverless environment.*
 
-## 🔧 Configuration
+## 🔧 Deployment
 
--   **Tailwind CSS**: Configured via `@tailwindcss/vite` plugin in `vite.config.js`.
--   **Firebase**: Initialized in `src/lib/firebase.js`.
+The project is ready for deployment on Vercel.
+
+1.  Push to your GitHub repository.
+2.  Import the project into Vercel.
+3.  **Crucial**: Add the `VAPI_PRIVATE_KEY` environment variable in the Vercel project settings.
