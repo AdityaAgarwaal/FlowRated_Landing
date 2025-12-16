@@ -3,19 +3,33 @@ import logo from '../assets/logo.png';
 
 export default function Navbar() {
     return (
-        <nav className="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5">
+        <nav className="fixed w-full z-50 bg-white/0 backdrop-blur-sm transition-all">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
+                <div className="flex justify-between items-center h-24">
+                    {/* Logo Area */}
                     <div className="flex items-center gap-2">
-                        <img src={logo} alt="Flowrated Logo" className="h-8 w-auto" />
-                        {/* Optional: Keep text if logo is just an icon, remove if logo includes text */}
-                        <span className="font-bold text-xl tracking-tight"><span className="text-indigo-500"></span></span>
+                        <img src={logo} alt="Flowrated Logo" className="h-12 w-auto object-contain" />
                     </div>
-                    <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                        <a href="#demo" className="hover:text-white transition-colors">Live Demo</a>
-                        <a href="#script-lab" className="hover:text-white transition-colors">Script Lab ✨</a>
-                        <button className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all">
-                            Login
+
+                    {/* Navigation - Centered/Right */}
+                    <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600 bg-white/50 px-8 py-3 rounded-full border border-white/50 shadow-sm backdrop-blur-md">
+                        <a href="#" className="hover:text-[#2388FF] transition-colors">Product</a>
+                        <a href="#" className="hover:text-[#2388FF] transition-colors">Solutions</a>
+                        <a href="#" className="hover:text-[#2388FF] transition-colors">Pricing</a>
+                        <a href="#demo" className="hover:text-[#2388FF] transition-colors">Resources</a>
+                    </div>
+
+                    {/* CTA Button */}
+                    <div className="hidden md:block">
+                        <button className="px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-all shadow-lg shadow-slate-900/10">
+                            Get Started
+                        </button>
+                    </div>
+
+                    {/* Mobile Menu Button (Placeholder) */}
+                    <div className="md:hidden">
+                        <button className="p-2 text-slate-600">
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
                         </button>
                     </div>
                 </div>

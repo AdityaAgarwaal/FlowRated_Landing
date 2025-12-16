@@ -1,5 +1,107 @@
 @import "tailwindcss";
 
+@theme {
+    --color-brand-primary: #3b82f6;
+    --color-brand-secondary: #8b5cf6;
+    --color-brand-dark: #0f172a;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    --animate-fade-in-up: fadeInUp 0.5s ease-out forwards;
+}
+
+@layer utilities {
+    .bg-splash-base {
+        background-color: #F8FAFC;
+    }
+
+    .bg-splash-gradient-1 {
+        background: linear-gradient(180deg, #2388FF 2.67%, #4A3AFF 107.47%);
+        filter: blur(122px);
+    }
+
+    .bg-splash-gradient-2 {
+        background: #3B82F6;
+        filter: blur(185px);
+    }
+
+    .bg-texture-overlay {
+        background-image: url('/src/assets/image.png');
+        background-size: cover;
+        opacity: 0.8;
+        /* Adjusted for visibility */
+        mix-blend-mode: overlay;
+    }
+
+    .bg-pixel-mask {
+        /* Simulating the pixel mask or overlay effect if needed */
+        background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(248, 250, 252, 1) 100%);
+    }
+}
+
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    @apply bg-white text-slate-900;
+}
+
+/* Override react-phone-number-input styles to match Tailwind design */
+.PhoneInput {
+    display: flex;
+    align-items: center;
+}
+
+.PhoneInputInput {
+    flex: 1;
+    min-width: 0;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    /* Add padding to match the previous input */
+    padding-left: 0.5rem;
+}
+
+.PhoneInputInput:focus {
+    outline: none;
+}
+
+.PhoneInputCountry {
+    margin-right: 0.5rem;
+    display: flex;
+    align-items: center;
+    padding-right: 0.5rem;
+    border-right: 1px solid #e2e8f0;
+    /* slate-200 */
+}
+
+.PhoneInputCountryIcon {
+    width: 1.5rem;
+    /* Adjust size */
+    height: 1.5rem;
+}
+
+.PhoneInputCountrySelect {
+    /* Hide the default select but keep it clickable */
+
+}
+
+@keyframes shine {
+    from {
+        background-position: 200% center;
+    }
+
+    to {
+        background-position: -200% center;
+    }
+}
+
+.animate-shine {
+    background-size: 200% auto;
+    animation: shine 4s linear infinite;
 }

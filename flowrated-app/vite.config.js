@@ -5,20 +5,86 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+
+  // Custom middleware to handle API calls locally
+  const apiCallHandler = async (req, res) => {
+    if (req.url === '/api/call' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk.toString() });
+      req.on('end', async () => {
+        try {
+          req.body = JSON.parse(body);
+
+          res.status = (code) => { res.statusCode = code; return res; };
+          res.json = (data) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); return res; };
+
+          const { name, phone } = req.body;
+          // Use env directly instead of process.env
+          const vapiKey = env.VAPI_PRIVATE_KEY || process.env.VAPI_PRIVATE_KEY;
+
+          if (!vapiKey) {
+            console.error('Missing VAPI_PRIVATE_KEY in env');
+            res.status(500).json({ error: 'VAPI_PRIVATE_KEY missing in .env' });
+            return;
+          }
+
+          const payload = {
+            phoneNumberId: "cb1c689c-fc89-42ff-a9b9-f60a5888b577",
+            assistantId: "8a93ec3e-b906-40ae-be70-34540016d648",
+            customer: { number: phone, name: name },
+            assistantOverrides: { variableValues: { name: name } }
+          };
+
+          try {
+            const response = await fetch('https://api.vapi.ai/call', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${vapiKey}`
+              },
+              body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+              console.error('Vapi Error:', data);
+              res.status(response.status).json(data);
+            } else {
+              res.status(201).json(data);
+            }
+          } catch (fetchError) {
+            console.error('Fetch Error:', fetchError);
+            res.status(500).json({ error: 'Failed to connect to Vapi', details: fetchError.message });
+          }
+
+        } catch (e) {
+          console.error(e);
+          res.statusCode = 500;
+          res.end(JSON.stringify({ error: e.message }));
+        }
+      });
+      return;
+    }
+  };
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'configure-server',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url === '/api/call') {
+              apiCallHandler(req, res);
+            } else {
+              next();
+            }
+          });
+        }
+      }
     ],
     server: {
-      proxy: {
-        '/api/n8n': {
-          target: env.VITE_N8N_WEBHOOK_URL,
-          changeOrigin: true,
-          rewrite: (path) => '', // Remove /api/n8n prefix, send rest to target
-          secure: false,
-        },
-      },
     },
   }
 })
