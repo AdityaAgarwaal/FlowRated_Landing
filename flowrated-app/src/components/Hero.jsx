@@ -77,7 +77,7 @@ export default function Hero() {
                         {status === 'success' ? (
                             <div className="text-center py-8 animate-in fade-in zoom-in duration-500">
                                 <div className="w-16 h-16 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-100">
-                                    <Phone className="animate-pulse" size={32} />
+                                    <Phone className="animate-vibrate" size={32} />
                                 </div>
                                 <h4 className="text-xl font-bold text-slate-900 mb-2">Calling you now!</h4>
                                 <p className="text-slate-500 mb-6">Pick up your phone to speak with the AI.</p>

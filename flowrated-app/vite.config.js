@@ -35,6 +35,14 @@ export default defineConfig(({ mode }) => {
             assistantOverrides: { variableValues: { name: name } }
           };
 
+          const supabaseUrl = env.SUPABASE_URL || process.env.SUPABASE_URL;
+          const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+          let supabase;
+          if (supabaseUrl && supabaseKey) {
+            const { createClient } = await import('@supabase/supabase-js');
+            supabase = createClient(supabaseUrl, supabaseKey);
+          }
+
           try {
             const response = await fetch('https://api.vapi.ai/call', {
               method: 'POST',
@@ -50,10 +58,26 @@ export default defineConfig(({ mode }) => {
               console.error('Vapi Error:', data);
               res.status(response.status).json(data);
             } else {
+              // Log to Supabase if configured
+              if (supabase) {
+                await supabase.from('call_logs').insert({
+                  call_id: data.id,
+                  name: name,
+                  phone: phone,
+                  status: 'queued'
+                });
+              }
               res.status(201).json(data);
             }
           } catch (fetchError) {
             console.error('Fetch Error:', fetchError);
+            if (supabase) {
+              await supabase.from('error_logs').insert({
+                source: 'api/call (local)',
+                error_message: fetchError.message,
+                details: { stack: fetchError.stack }
+              });
+            }
             res.status(500).json({ error: 'Failed to connect to Vapi', details: fetchError.message });
           }
 
