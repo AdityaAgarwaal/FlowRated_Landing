@@ -33,8 +33,8 @@ export default async function handler(req, res) {
 
     try {
         const payload = {
-            phoneNumberId: "cb1c689c-fc89-42ff-a9b9-f60a5888b577",
-            assistantId: "8a93ec3e-b906-40ae-be70-34540016d648",
+            phoneNumberId: process.env.VAPI_PHONE_NUMBER_ID,
+            assistantId: process.env.VAPI_ASSISTANT_ID,
             customer: {
                 number: phone,
                 name: name
